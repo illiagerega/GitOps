@@ -1,0 +1,42 @@
+{
+  "title": "Spam2000",
+  "uid": "spam2000",
+  "tags": ["spam2000", "app"],
+  "timezone": "utc",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Scrape duration (spam2000)",
+      "gridPos": {"h": 6, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "scrape_duration_seconds{job=~\".*spam2000.*\"}", "refId": "A", "legendFormat": "{{instance}}", "datasource": {"type": "prometheus", "uid": "${datasource}"}}]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Targets up",
+      "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0},
+      "targets": [{"expr": "up{job=~\".*spam2000.*\"}", "refId": "A", "datasource": {"type": "prometheus", "uid": "${datasource}"}}],
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}}
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Any metric from spam2000 (prometheus_ prefix)",
+      "gridPos": {"h": 6, "w": 24, "x": 0, "y": 6},
+      "targets": [{"expr": "prometheus_tsdb_head_series{job=~\".*spam2000.*\"} or on() vector(0)", "refId": "A", "datasource": {"type": "prometheus", "uid": "${datasource}"}}]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {"text": "VictoriaMetrics", "value": "VictoriaMetrics"}
+      }
+    ]
+  }
+}

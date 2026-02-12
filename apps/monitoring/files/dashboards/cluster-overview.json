@@ -1,0 +1,50 @@
+{
+  "title": "Cluster overview",
+  "uid": "cluster-overview",
+  "tags": ["kubernetes", "cluster"],
+  "timezone": "utc",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Pods",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0},
+      "targets": [{"expr": "count(kube_pod_info)", "refId": "A", "datasource": {"type": "prometheus", "uid": "${datasource}"}}],
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}}
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Nodes",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0},
+      "targets": [{"expr": "count(kube_node_info)", "refId": "A", "datasource": {"type": "prometheus", "uid": "${datasource}"}}],
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}}
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "CPU usage by node",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "targets": [{"expr": "100 - (avg by(instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)", "refId": "A", "datasource": {"type": "prometheus", "uid": "${datasource}"}}]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Memory available",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "targets": [{"expr": "node_memory_MemAvailable_bytes / 1024 / 1024", "refId": "A", "legendFormat": "{{instance}}", "datasource": {"type": "prometheus", "uid": "${datasource}"}}]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {"text": "VictoriaMetrics", "value": "VictoriaMetrics"}
+      }
+    ]
+  }
+}

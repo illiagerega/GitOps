@@ -1,0 +1,7 @@
+apiVersion: v2
+name: spam2000
+description: App that exposes metrics for scraping
+version: 0.1.0
+appVersion: "1.1394.355"
+maintainers: []
+dependencies: []

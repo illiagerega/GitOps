@@ -1,0 +1,16 @@
+victoria-metrics-k8s-stack:
+  vmsingle:
+    enabled: true
+    spec:
+      retentionPeriod: "7d"
+      storage:
+        resources:
+          requests:
+            storage: 5Gi
+  grafana:
+    enabled: true
+    adminPassword: admin
+    defaultDashboards:
+      enabled: true
+    ingress:
+      enabled: false

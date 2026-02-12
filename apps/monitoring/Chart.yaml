@@ -1,0 +1,8 @@
+apiVersion: v2
+name: monitoring
+description: VictoriaMetrics stack + Grafana
+version: 0.1.0
+dependencies:
+  - name: victoria-metrics-k8s-stack
+    version: "0.70.0"
+    repository: https://victoriametrics.github.io/helm-charts
